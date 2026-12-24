@@ -1,0 +1,109 @@
+{
+  "uid": "panelchat-demo",
+  "title": "Panel Chat demo",
+  "schemaVersion": 41,
+  "version": 1,
+  "editable": true,
+  "tags": ["panel-chat"],
+  "time": {
+    "from": "now-6h",
+    "to": "now"
+  },
+  "timezone": "browser",
+  "templating": {
+    "list": [
+      {
+        "name": "server",
+        "label": "Server",
+        "type": "custom",
+        "query": "web-01,web-02",
+        "current": {
+          "text": "web-01",
+          "value": "web-01",
+          "selected": true
+        },
+        "options": [
+          {
+            "text": "web-01",
+            "value": "web-01",
+            "selected": true
+          },
+          {
+            "text": "web-02",
+            "value": "web-02",
+            "selected": false
+          }
+        ],
+        "includeAll": false,
+        "multi": false
+      }
+    ]
+  },
+  "panels": [
+    {
+      "id": 1,
+      "type": "timeseries",
+      "title": "CPU by server",
+      "datasource": {
+        "type": "grafana-testdata-datasource",
+        "uid": "panelchat-testdata"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 12,
+        "h": 9
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent"
+        },
+        "overrides": []
+      },
+      "options": {},
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-testdata-datasource",
+            "uid": "panelchat-testdata"
+          },
+          "scenarioId": "csv_metric_values",
+          "stringInput": "10,20,95,30,15",
+          "alias": "$server"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "type": "table",
+      "title": "Orders",
+      "datasource": {
+        "type": "grafana-testdata-datasource",
+        "uid": "panelchat-testdata"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 12,
+        "h": 9
+      },
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "options": {},
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-testdata-datasource",
+            "uid": "panelchat-testdata"
+          },
+          "scenarioId": "csv_content",
+          "csvContent": "region,orders\nnorth,12\nsouth,48\neast,7"
+        }
+      ]
+    }
+  ]
+}
