@@ -18,9 +18,10 @@ import {
 
 const mockGetVariables = jest.fn();
 const mockGetInstanceSettings = jest.fn();
+const mockReplace = jest.fn();
 
 jest.mock('@grafana/runtime', () => ({
-  getTemplateSrv: () => ({ getVariables: mockGetVariables }),
+  getTemplateSrv: () => ({ getVariables: mockGetVariables, replace: mockReplace }),
   getDataSourceSrv: () => ({ getInstanceSettings: mockGetInstanceSettings }),
 }));
 
@@ -57,6 +58,7 @@ function panel(frames: DataFrame[], extra: Partial<PluginExtensionPanelContext> 
 
 beforeEach(() => {
   mockGetVariables.mockReturnValue([]);
+  mockReplace.mockImplementation((text: string) => text);
   mockGetInstanceSettings.mockReturnValue({ name: 'Prometheus prod', type: 'prometheus' });
 });
 
@@ -104,6 +106,13 @@ describe('sampleIndexes', () => {
 });
 
 describe('summarizePanel', () => {
+  it('resolves the variables of the title, with the values of a repeated panel', () => {
+    mockReplace.mockReturnValue('CPU of web-02');
+    const scopedVars = { server: { text: 'web-02', value: 'web-02' } };
+    expect(summarizePanel(panel([], { title: 'CPU of ${server}', scopedVars })).panel.title).toBe('CPU of web-02');
+    expect(mockReplace).toHaveBeenCalledWith('CPU of ${server}', scopedVars, 'text');
+  });
+
   it('computes statistics over every row even when the sample is partial', () => {
     const [frame] = summarizePanel(panel([series(1000)])).data;
     expect(frame.rows).toBe(1000);

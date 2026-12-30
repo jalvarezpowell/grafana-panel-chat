@@ -77,7 +77,7 @@
     {
       "id": 2,
       "type": "table",
-      "title": "Orders",
+      "title": "Orders · ${server}",
       "datasource": {
         "type": "grafana-testdata-datasource",
         "uid": "panelchat-testdata"

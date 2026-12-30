@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.1 (2026-12-30)
+
+- Resolve the dashboard variables in the panel title, both in the chat and in the data sent to the AI provider.
+
 ## 1.2.0 (2026-12-24)
 
 - Add a configuration page where administrators can edit the system prompt and the suggested questions.

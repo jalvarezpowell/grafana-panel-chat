@@ -8,6 +8,7 @@ import {
   isDateTime,
 } from '@grafana/data';
 import { getDataSourceSrv, getTemplateSrv } from '@grafana/runtime';
+import { panelTitle } from '../panelTitle';
 
 /** Limits that keep the request within the model's context window and its cost under control. */
 export const MAX_SAMPLE_ROWS = 40;
@@ -222,7 +223,7 @@ export function summarizePanel(panel: PluginExtensionPanelContext): PanelSummary
   const build = (maxFrames: number, maxRows: number): PanelSummary => {
     const frames = all.slice(0, maxFrames);
     return {
-      panel: { title: panel.title, type: panel.pluginId, dashboard: panel.dashboard.title },
+      panel: { title: panelTitle(panel), type: panel.pluginId, dashboard: panel.dashboard.title },
       timeRange: {
         from: rawTime(range?.from ?? panel.timeRange.from),
         to: rawTime(range?.to ?? panel.timeRange.to),

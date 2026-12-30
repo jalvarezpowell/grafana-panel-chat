@@ -50,7 +50,8 @@ test('answers with the data, data source and variables of the panel', async ({ g
 test('warns when Grafana LLM is not installed', async ({ gotoDashboardPage, page }) => {
   await page.route(`${LLM}/settings`, (route) => route.fulfill({ status: 404, json: {} }));
   await gotoDashboardPage({ uid: 'panelchat-demo' });
-  await openChat(page, 'Orders');
+  await openChat(page, 'Orders · web-01');
+  await expect(page.getByRole('dialog', { name: 'Ask AI: Orders · web-01' })).toBeVisible();
   await expect(page.getByText('AI is not available yet')).toBeVisible();
 });
 

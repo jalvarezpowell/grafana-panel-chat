@@ -12,7 +12,7 @@ jest.mock('@grafana/llm', () => ({
 jest.mock('../settings', () => ({ loadSettings: jest.fn() }));
 jest.mock('@grafana/runtime', () => ({
   config: {},
-  getTemplateSrv: () => ({ getVariables: () => [] }),
+  getTemplateSrv: () => ({ getVariables: () => [], replace: (text: string) => text }),
   getDataSourceSrv: () => ({ getInstanceSettings: () => undefined }),
 }));
 
