@@ -1,0 +1,49 @@
+{
+  "$schema": "https://raw.githubusercontent.com/grafana/grafana/main/docs/sources/developers/plugins/plugin.schema.json",
+  "type": "app",
+  "name": "Panel Chat",
+  "id": "netpb-panelchat-app",
+  "info": {
+    "keywords": ["ai", "llm", "chat", "assistant", "panel", "dashboard"],
+    "description": "Adds an AI chat to the menu of every dashboard panel. Ask about its data, data sources, queries and variables, or have the results interpreted.",
+    "author": {
+      "name": "Netpb"
+    },
+    "logos": {
+      "small": "img/logo.svg",
+      "large": "img/logo.svg"
+    },
+    "screenshots": [
+      {
+        "name": "Chat about a panel",
+        "path": "img/chat.png"
+      },
+      {
+        "name": "Panel menu",
+        "path": "img/menu.png"
+      }
+    ],
+    "version": "%VERSION%",
+    "updated": "%TODAY%"
+  },
+  "includes": [],
+  "dependencies": {
+    "grafanaDependency": ">=11.6.0",
+    "plugins": [
+      {
+        "id": "grafana-llm-app",
+        "type": "app",
+        "name": "LLM"
+      }
+    ]
+  },
+  "extensions": {
+    "addedLinks": [
+      {
+        "title": "Ask AI about this panel",
+        "description": "Open a chat about the data, data sources, queries and variables of this panel",
+        "targets": ["grafana/dashboard/panel/menu"]
+      }
+    ]
+  }
+}
