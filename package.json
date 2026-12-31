@@ -83,6 +83,7 @@
       "react": "$react",
       "@grafana/data": "$@grafana/data",
       "@grafana/runtime": "$@grafana/runtime"
-    }
+    },
+    "parse5": "^8.1.1"
   }
 }
